@@ -3,7 +3,7 @@ pipeline {
     stages {
         stage('Clone Code') {
             steps {
-                git 'https://github.com/YOURUSERNAME/cicd-project'
+                git 'https://github.com/Vaidik-Pandey/cicd-project'
             }
         }
         stage('Build Docker Image') {
