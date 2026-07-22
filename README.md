@@ -1,26 +1,32 @@
-# cicd-project
+## Tech Stack
+- **Jenkins** — Pipeline automation
+- **Docker** — Containerization
+- **Nginx** — Web server inside container
+- **GitHub** — Source code management
 
-A simple CI/CD pipeline demo that builds a Docker image from a static web app and deploys it using Jenkins.
+## Features
+- Automatic build triggered on every GitHub push
+- Docker image built fresh on every deployment
+- Zero manual deployment steps
+- App served on port 8081
 
-## Tech stack
-- Jenkins (Pipeline)
-- Docker
-- Nginx (container runtime)
-- Static HTML web app
+## Pipeline Stages
+1. **Clone** — Pull latest code from GitHub
+2. **Build** — Create Docker image using Dockerfile
+3. **Deploy** — Stop old container, run new one
 
-## Project overview
-This repo demonstrates an end-to-end CI/CD flow:
-1. Clone source code
-2. Build Docker image
-3. Deploy container (stop/remove existing container and run the new one)
+## Screenshots
+view screenshots folder
 
-## Repository structure
-- `Jenkinsfile` — CI/CD pipeline definition
-- `Dockerfile` — builds a Docker image using `nginx:alpine`
-- `index.html` — sample application content
-- `nginx` container serves the site on port `8081` (host)
-
-## How to build locally
+## How to Run Locally
 ```bash
 docker build -t cicd-project:latest .
 docker run -d --name cicd-project -p 8081:80 cicd-project:latest
+```
+
+## How to Set Up Pipeline
+1. Install Jenkins and Docker on Ubuntu
+2. Create Jenkins Pipeline job
+3. Point to this GitHub repo
+4. Click Build Now
+5. App deploys automatically!
